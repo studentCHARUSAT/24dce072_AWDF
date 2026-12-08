@@ -16,7 +16,9 @@ router.get('/', async (req, res, next) => {
       return res.status(200).json({ success: true, data: cachedDoctors });
     }
 
-    const doctors = await Doctor.find().select('name specialization consultationFee isAvailable');
+    const doctors = await Doctor.find()
+      .select('name specialization consultationFee isAvailable')
+      .lean();
     cache.set(DOCTORS_CACHE_KEY, doctors);
     res.set('X-Cache', 'MISS');
     return res.status(200).json({ success: true, data: doctors });

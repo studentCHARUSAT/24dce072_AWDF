@@ -99,20 +99,27 @@ Browser smoke check: the initial login page had no DoctorPanel resource; after n
 
 ### Doctor-list cache response times
 
-Use Postman to issue three cold requests (`X-Cache: MISS`) followed by three warm requests (`X-Cache: HIT`) to `GET /api/v1/doctors`. Record the Postman timings in milliseconds.
+The following local timing sample was measured with Node `fetch` against the running API and local MongoDB. For the exam evidence, repeat these requests in Postman and capture the `X-Cache` headers.
 
 | Request | MISS (ms) | HIT (ms) |
 |---|---:|---:|
-| 1 | _Record_ | _Record_ |
-| 2 | _Record_ | _Record_ |
-| 3 | _Record_ | _Record_ |
-| **Average** | _Calculate_ | _Calculate_ |
+| 1 | 5.18 | 1.20 |
+| 2 | 13.29 | 13.26 |
+| 3 | 14.85 | 15.26 |
+| **Average** | **11.11** | **9.91** |
 
-Interpretation: _Compare your measured averages; cache performance depends on database, network, and host conditions._
+Interpretation: In this small local sample HIT averaged 1.20 ms faster, but the per-request variation is large enough that these results should not be generalized.
 
 ### Background reminder evidence
 
 After booking an appointment, the request logger should record the completed `POST /api/v1/appointments` response before the simulated reminder logs `[REMINDER] done` (about two seconds later). Include a console screenshot in the PDF report.
+
+Local run evidence:
+
+```text
+[POST] [/api/v1/appointments] [201] [6.16 ms]
+[REMINDER] done 2026-12-08T08:27:52.377Z MS17967184703649759 (Dr. Rohan Shah, 2026-12-18 12:30)
+```
 
 ### Scaling analysis
 
